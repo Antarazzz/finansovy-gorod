@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Финансовый город: жизнь с умом — интерактивная новелла по финансовой грамотности</title>
+<style>
+    :root {
+        --bg: #14161a;
+        --panel: #1e2126;
+        --accent: #f2a93b;
+        --text: #e8e6e1;
+        --muted: #a7a49e;
+        --card: #23262c;
+        --border: #33373e;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav {
+        background: rgba(20, 22, 26, 0.95);
+        border-bottom: 1px solid var(--border);
+        position: sticky; top: 0; z-index: 100;
+    }
+    nav .container {
+        display: flex; align-items: center; justify-content: space-between;
+        height: 64px;
+    }
+    .logo { color: var(--accent); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+    nav .links { display: flex; gap: 28px; }
+    nav .links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    nav .links a:hover { color: var(--text); }
+
+    /* HEADER */
+    header { padding: 96px 0 64px; text-align: center; }
+    .badge {
+        display: inline-block; padding: 8px 20px; border-radius: 24px;
+        border: 1px solid var(--accent); color: var(--accent);
+        font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+        margin-bottom: 28px;
+    }
+    header h1 {
+        font-size: clamp(1.8rem, 4.5vw, 3rem);
+        max-width: 820px; margin: 0 auto 24px; line-height: 1.25;
+    }
+    header h1 em { color: var(--accent); font-style: normal; }
+    header p.desc {
+        color: var(--muted); max-width: 640px; margin: 0 auto 36px; font-size: 1.05rem;
+    }
+    .btn {
+        display: inline-block; background: var(--accent); color: #14161a;
+        padding: 16px 40px; border-radius: 10px; text-decoration: none;
+        font-weight: 700; font-size: 1.05rem; border: none; cursor: pointer;
+        transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(242,169,59,.25); }
+
+    .features-strip {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+        max-width: 900px; margin: 56px auto 0;
+    }
+    .features-strip .item {
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: 12px; padding: 20px;
+    }
+    .features-strip .item b { display: block; margin-bottom: 6px; }
+    .features-strip .item span { color: var(--muted); font-size: 0.9rem; }
+
+    section { padding: 88px 0; }
+    section h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); text-align: center; margin-bottom: 20px; }
+    section .lead { color: var(--muted); text-align: center; max-width: 680px; margin: 0 auto 48px; }
+
+    /* WHY */
+    .why-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .why-card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 14px; padding: 28px;
+    }
+    .why-card .icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .why-card h3 { margin-bottom: 10px; font-size: 1.1rem; }
+    .why-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* AUDIENCE */
+    .aud-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .aud-card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 14px; padding: 28px;
+    }
+    .aud-card h3 { color: var(--accent); margin-bottom: 12px; font-size: 1.1rem; }
+    .aud-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* SCREENSHOTS */
+    .shots-grid {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;
+    }
+    .shot { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .shot img {
+        width: 100%; display: block; border-radius: 10px;
+        border: 1px solid var(--border);
+    }
+    .shot figcaption {
+        text-align: center; color: var(--muted); font-size: 0.9rem; padding: 12px 4px 4px;
+    }
+    .shot figcaption b { color: var(--text); display: block; margin-bottom: 2px; }
+
+    /* LICENSES */
+    .lic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+    .lic-card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 14px; padding: 32px 28px; display: flex; flex-direction: column;
+        position: relative;
+    }
+    .lic-card.popular { border-color: var(--accent); }
+    .lic-card .tag {
+        position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+        background: var(--accent); color: #14161a; font-size: 0.75rem; font-weight: 700;
+        padding: 4px 14px; border-radius: 12px; white-space: nowrap;
+    }
+    .lic-card h3 { font-size: 1.05rem; color: var(--muted); margin-bottom: 10px; }
+    .lic-card .price { font-size: 2rem; font-weight: 800; margin-bottom: 6px; }
+    .lic-card .price small { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+    .lic-card ul { list-style: none; margin: 18px 0 26px; flex: 1; }
+    .lic-card li { color: var(--muted); font-size: 0.93rem; padding: 6px 0 6px 24px; position: relative; }
+    .lic-card li::before { content: "✓"; color: var(--accent); position: absolute; left: 0; }
+    .lic-card .btn { text-align: center; padding: 13px 20px; font-size: 0.95rem; }
+    .lic-card .btn.ghost {
+        background: transparent; color: var(--accent); border: 1px solid var(--accent);
+    }
+
+    /* DEMO CTA */
+    .cta {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 16px; padding: 56px 32px; text-align: center;
+    }
+    .cta p { color: var(--muted); margin-bottom: 28px; }
+
+    footer {
+        border-top: 1px solid var(--border); padding: 32px 0; text-align: center;
+        color: var(--muted); font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+        .why-grid, .aud-grid, .lic-grid, .features-strip { grid-template-columns: 1fr; }
+        .shots-grid { grid-template-columns: 1fr; }
+        nav .links { display: none; }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="container">
+        <a class="logo" href="#top">Финансовый город</a>
+        <div class="links">
+            <a href="#about">О новелле</a>
+            <a href="#audience">Кому подходит</a>
+            <a href="#how">Как работает</a>
+            <a href="#licenses">Лицензии</a>
+            <a href="https://forms.yandex.ru/u/6b257107974ab2870dde97ea" target="_blank">Демо</a>
+        </div>
+    </div>
+</nav>
+
+<header id="top">
+    <div class="container">
+        <div class="badge">Интерактивный образовательный продукт</div>
+        <h1>Экономическая новелла, где учащиеся <em>проживают</em> финансовые решения</h1>
+        <p class="desc">«Финансовый город: жизнь с умом» — визуальная новелла для школ и колледжей: герой учится планировать бюджет, взаимодействовать с банком и принимать решения, от которых меняются его доходы, расходы и накопления. Не лекция, а игра с последствиями.</p>
+        <a class="btn" href="https://forms.yandex.ru/u/6b257107974ab2870dde97ea" target="_blank">Запросить демо-версию</a>
+        <div class="features-strip">
+            <div class="item"><b>Windows-сборка</b><span>запускается с флешки, работает офлайн</span></div>
+            <div class="item"><b>Панель финансов</b><span>бюджет и накопления видны постоянно</span></div>
+            <div class="item"><b>Система занятий</b><span>эпизоды под учебную программу</span></div>
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <div class="container">
+        <h2>Почему это работает лучше конспекта</h2>
+        <p class="lead">Финансовую грамотность сложно объяснить лекцией — но легко прожить через историю. Учащийся принимает решения за героя и сразу видит их цену: на счётчике панели, в диалогах и в развитии сюжета.</p>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="icon">🎮</div>
+                <h3>Формат игры, а не теста</h3>
+                <p>Визуальная новелла держит внимание: сюжет, персонажи и выборы. Материал усваивается через вовлечение, а не зубрёжку.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">📊</div>
+                <h3>Живая панель финансов</h3>
+                <p>Доходы, расходы, накопления и остаток средств пересчитываются на глазах — абстрактные термины становятся числами героя.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">⚖️</div>
+                <h3>Решения с последствиями</h3>
+                <p>Взять кредит или накопить? Положить на вклад? Игра показывает долгосрочный результат выбора — без нотаций, через опыт.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">🏦</div>
+                <h3>Реальные сценарии банка</h3>
+                <p>Эпизод с банковской системой: вклады, кредиты, платежи — в доступной форме, через сайт банка внутри игры.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">📁</div>
+                <h3>Система занятий</h3>
+                <p>Хаб занятий собирает эпизоды в курс: от «Банковской системы России» до планирования личного бюджета.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">🔒</div>
+                <h3>Офлайн и без аккаунтов</h3>
+                <p>Запускается локально, не требует интернета и регистрации персональных данных учащихся.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="audience" style="background: #191b20;">
+    <div class="container">
+        <h2>Кому подходит</h2>
+        <p class="lead">Продукт закрывает задачу «интерактивное занятие по финансовой грамотности» там, где нужен готовый и наглядный инструмент.</p>
+        <div class="aud-grid">
+            <div class="aud-card">
+                <h3>Школы</h3>
+                <p>Внеурочная деятельность, классные часы, кружки по финансовой грамотности. Работает на одном проекторе или в кабинете информатики.</p>
+            </div>
+            <div class="aud-card">
+                <h3>Колледжи и СПО</h3>
+                <p>Практические занятия по основам финансов, адаптация к темам программы, оценка решений учащегося по ходу сюжета.</p>
+            </div>
+            <div class="aud-card">
+                <h3>Центры ДПО и просвещения</h3>
+                <p>Курсы финансовой грамотности для взрослых аудиторий, просветительские проекты, работа с молодёжью.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how">
+    <div class="container">
+        <h2>Как это выглядит</h2>
+        <p class="lead">Несколько кадров из рабочей версии: главное меню, панель финансов, эпизод «Банковская система России» и хаб занятий.</p>
+        <div class="shots-grid">
+            <figure class="shot">
+                <img src="images/menu.jpg" alt="Главное меню новеллы: библиотека и город за окном, кнопки новой игры, загрузки и настроек">
+                <figcaption><b>Главное меню</b>тёплая атмосфера, город за окном</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="images/finance.jpg" alt="Панель финансов с балансом 46 000 рублей и блокнот героя с доходами и накоплениями">
+                <figcaption><b>Панель финансов</b>доходы, расходы и накопления всегда перед глазами</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="images/bank.jpg" alt="Эпизод банковской системы: герой открывает сайт банка Доверие с предложениями вкладов">
+                <figcaption><b>Эпизод: банковская система</b>вклады и кредиты через сайт банка внутри игры</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="images/hub.jpg" alt="Хаб занятий: выбор занятия Банковская система России">
+                <figcaption><b>Хаб занятий</b>эпизоды выстроены в курс по учебной программе</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section id="licenses" style="background: #191b20;">
+    <div class="container">
+        <h2>Лицензии для учебных заведений</h2>
+        <p class="lead">Разовая установка, подписка на год, свободное обновление контента в течение срока лицензии.</p>
+        <div class="lic-grid">
+            <div class="lic-card">
+                <h3>Педагог</h3>
+                <div class="price">15 000 ₽ <small>/ год</small></div>
+                <ul>
+                    <li>1 рабочее место</li>
+                    <li>Все эпизоды курса</li>
+                    <li>Обновления в течение года</li>
+                    <li>Поддержка по почте</li>
+                </ul>
+                <a class="btn ghost" href="https://forms.yandex.ru/u/6b257107974ab2870dde97ea" target="_blank">Запросить счёт</a>
+            </div>
+            <div class="lic-card popular">
+                <span class="tag">Выбор учебных заведений</span>
+                <h3>Класс</h3>
+                <div class="price">35 000 ₽ <small>/ год</small></div>
+                <ul>
+                    <li>До 15 рабочих мест</li>
+                    <li>Все эпизоды курса</li>
+                    <li>Методические материалы</li>
+                    <li>Обновления в течение года</li>
+                </ul>
+                <a class="btn" href="https://forms.yandex.ru/u/6b257107974ab2870dde97ea" target="_blank">Запросить счёт</a>
+            </div>
+            <div class="lic-card">
+                <h3>Учебное заведение</h3>
+                <div class="price">60 000 ₽ <small>/ год</small></div>
+                <ul>
+                    <li>Неограниченно рабочих мест</li>
+                    <li>Все эпизоды курса</li>
+                    <li>Методические материалы</li>
+                    <li>Адаптация сценариев под программу</li>
+                </ul>
+                <a class="btn ghost" href="https://forms.yandex.ru/u/6b257107974ab2870dde97ea" target="_blank">Запросить счёт</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="demo">
+    <div class="container">
+        <div class="cta">
+            <h2>Покажем демо-версию</h2>
+            <p>Оставьте заявку — вышлем демо-сборку и ответим на вопросы о лицензировании. Форма откроется в новой вкладке, займёт меньше минуты.</p>
+            <a class="btn" href="https://forms.yandex.ru/u/6b257107974ab2870dde97ea" target="_blank">Получить демо-версию</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        Финансовый город: жизнь с умом — интерактивная экономическая новелла<br>
+        Контакты: rus.gusev.03@mail.ru · VK: https://vk.ru/musicman21
+    </div>
+</footer>
+
+</body>
+</html>
